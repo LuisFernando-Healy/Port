@@ -5,10 +5,11 @@ const socketModel = require('../models/socketModel');
 // Función que maneja la ruta POST /api/data
 module.exports.handlePostData = (req, res) => {
     // 1. Obtener datos de la petición (Entrada)
-    const { humidity, temperature } = req.body; 
+    const { humidity, temperature,gas } = req.body; 
+
 
     // 2. Validación (Lógica del Controlador)
-    if (humidity === undefined || temperature === undefined) {
+    if (humidity === undefined || temperature === undefined  || gas === undefined) {
         return res.status(400).send('Error: Datos incompletos ');
     }
 
@@ -16,7 +17,8 @@ module.exports.handlePostData = (req, res) => {
     const dataToSend = {
         timestamp: Date.now(),
         humidity: parseFloat(humidity),
-        temperature: parseFloat(temperature)
+        temperature: parseFloat(temperature),
+        gas: parseInt(gas)
     };
     
     // 4. Coordinación: Llama al Modelo para distribuir los datos (Salida)

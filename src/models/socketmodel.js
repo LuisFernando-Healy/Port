@@ -20,8 +20,9 @@ module.exports.initSocket = (ioServer) => {
 module.exports.emitSensorUpdate = (data) => {
     if (ioInstance) {
         ioInstance.emit('sensor_update', data);
-        console.log(`[MODELO] Dato distribuido vía Socket.IO: Temp=${data.temperature}°C`);
-        console.log(`[MODELO] Dato distribuido vía Socket.IO: Hum=${data.humidity}%`);
+        console.log(`Socket.IO: Temp=${data.temperature}°C`);
+        console.log(`Socket.IO: Hum=${data.humidity}%`);
+        console.log(`Socket.IO Gas=${data.gas} mq`)
     } else {
         console.error('Socket.IO no inicializado.');
     }
