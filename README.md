@@ -26,7 +26,7 @@ El sistema está estructurado bajo un patrón **MVC (Model-Controller)** orienta
 
 ## Estructura del Proyecto
 
-
+```text
 RoberSoft/
 ├── src/
 │   ├── controllers/    # Lógica de validación y procesamiento de peticiones
